@@ -1,5 +1,14 @@
 # CS1OP-CW1
 
+Module Code: CS1OP
+
+Assignment report Title: Multi-Player Text Adventure Game
+
+Student Number: 33026296
+
+Actual hrs spent for the assignment: 30 hours 
+
+Which Artificial Intelligence tools used (if applicable): ChatGPT
 
 
 ## Getting started
