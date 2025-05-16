@@ -6,9 +6,21 @@ Assignment report Title: Multi-Player Text Adventure Game
 
 Student Number: 33026296
 
-Actual hrs spent for the assignment: 30 hours 
+Actual hrs spent for the assignment: 35 hours 
 
 Which Artificial Intelligence tools used (if applicable): ChatGPT
+
+## Diagram
+```mermaid
+graph TD;
+Main(Main.java) --> GM[GameManager];
+GM --> WF[WorldFactory];
+GM -->|Registers| Obs[GameObserver];
+GM -->|Controls| Player;
+Player --> Room;
+Room --> Puzzle;
+Room --> Item;
+```
 
 
 ## Getting started
