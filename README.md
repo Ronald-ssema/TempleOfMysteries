@@ -2,13 +2,116 @@
 
 Module Code: CS1OP
 
-Assignment report Title: Multi-Player Text Adventure Game
+Assignment Title: Project
 
 Student Number: 33026296
 
 Actual hrs spent for the assignment: 35 hours 
 
 Which Artificial Intelligence tools used (if applicable): ChatGPT
+
+
+## Implementation Highlights
+
+The Temple of Mysteries is a terminal-based, multiplayer text adventure game developed in Java. The game offers players an immersive exploration of a mysterious temple in search of the legendary Artifact of Wisdom. It incorporates robust gameplay mechanics, including turn-based multiplayer, interactive item usage, puzzle solving, and a flexible command-processing system.
+
+The implementation showcases a thoughtful application of Object-Oriented Programming and key software design patterns. The Singleton pattern is applied in the GameManager class to ensure a single, centralized instance is responsible for game setup and state management. The Factory pattern is realized in the WorldFactory class, which modularly constructs the game world, allowing for scalable room generation and easy future expansion. The Observer pattern is used through a GameObserver class, which tracks and logs important player events like reaching the final room or quitting.
+
+Players begin in a shared starting chamber and take turns exploring the temple by issuing commands such as go, look, take, use, inspect, inventory, help, or quit. Each command is interpreted and executed based on the player’s current room context, available items, and puzzle state. For instance, players can pick up items like keys or scrolls and use them to unlock doors or solve contextual puzzles. This system is designed to promote critical thinking and player interaction.
+
+A key highlight is the turn-based multiplayer logic. The game dynamically manages active players, and when one player quits or wins, the game notifies others and updates accordingly. Inventory systems for each player include weight-based limitations, which encourages strategic choices regarding what to carry or leave behind. Puzzles are implemented to be interactive and player-specific, adding challenge and replayability.
+
+AI tools such as ChatGPT were used ethically and effectively to support the development process. They assisted with generating method structures, resolving compile-time issues, and refactoring redundant code. However, all code suggestions were manually reviewed, tested, and adapted to fit the project’s goals, ensuring full understanding and originality.
+
+The game was designed with clean, maintainable, and extensible code in mind. Each class has a single responsibility, and all major components are decoupled to allow future enhancements, such as saving game state, integrating a GUI, or extending the storylines.
+
+Overall, this project reflects a deep understanding of software architecture and design principles, coupled with an engaging game narrative. It demonstrates the ability to design scalable systems, implement core gameplay mechanics, and integrate AI support tools responsibly — a strong foundation for future software development work.
+
+
+## Introduction
+
+The project involved designing and developing a multiplayer, terminal-based text adventure game titled Temple of Mysteries using Java. The game places players in an ancient, puzzle-filled 
+
+temple where they take turns exploring interconnected rooms, collecting items, solving challenges, and ultimately attempting to reach the Chamber of Wisdom to win.
+
+Key aspects of the project included:
+
+Multiplayer Support: Players take turns navigating the temple in a shared game world.
+
+Command-Based Interaction: A custom input system allows players to perform actions such as go, look, take, use, inventory, inspect, and quit.
+
+Item and Puzzle Mechanics: Players can collect and use items to interact with puzzles or unlock new paths.
+
+Design Pattern Integration: The game applies Singleton, Observer, and Factory patterns to structure code and manage game state.
+
+AI Tool Support: ChatGPT was used to support debugging, code structure planning, and refactoring, contributing to both development efficiency and learning.
+
+The project aimed to demonstrate practical understanding of object-oriented programming, clean software design, and responsible AI tool usage within a collaborative, interactive game experience.
+
+## Requirements
+
+The following are the requirements for the extended implementation of the Temple of Mysteries multiplayer text adventure game. They are prioritized from foundational functionality to advanced features and enhancements.
+
+1. Core Game Framework
+
+Implement a Singleton GameManager to control game flow.
+
+ Allow player input via the terminal with command parsing (go, look, take, use, inventory, inspect, quit).
+
+ Create a basic turn-based system to support multiple players in sequence.
+
+ Add a WorldFactory to generate rooms, items, and puzzles dynamically.
+
+2. Player and Room Interaction
+
+ Develop the Player class to store player-specific data (inventory, current room).
+
+ Design interconnected Room objects, each with descriptions and directions.
+
+ Allow item collection and usage via the command system.
+
+ Integrate an inventory system for players to carry and use items.
+
+3. Puzzle System
+
+ Add puzzles that require player actions or item usage to solve.
+
+ Ensure puzzles can affect room states (e.g., unlocking a path).
+
+ Allow puzzles to be specific to individual players for complexity.
+
+4. Observer Pattern
+
+ Implement an Observer system to broadcast game events (e.g., winning announcements).
+
+ Allow registration/unregistration of players from the observer system.
+
+5. Factory Pattern
+
+ Use the Factory pattern (WorldFactory) to build and manage room and item creation for scalability and clarity.
+
+6. Multiplayer Support
+
+ Support for 2 or more players playing in turns within the same game session.
+
+ Each player should have an independent inventory and progress.
+
+7. Game Completion Logic
+
+ Trigger end-game events (e.g., reaching the "Chamber of Wisdom").
+
+ Declare the winning player and gracefully end the game.
+
+8. User Experience Enhancements (Optional)
+
+ Add help text for player guidance.
+
+ Improve feedback messages (e.g., when trying to use an item incorrectly).
+
+ Add more item effects (e.g., healing, reveal secret paths).
+
+ Add a basic scoring or timing mechanism.
+
 
 ## Diagram
 ```mermaid
@@ -85,6 +188,49 @@ config:
     GameManager --> GameObserver
     GameManager --> WorldFactory
   ```
+
+  ## Assumptions
+
+Single Device, Local Multiplayer
+
+The game is designed for local multiplayer gameplay via the terminal. It is assumed that all players are sharing one terminal input/output and take turns manually.
+
+Turn-Based System
+
+The implementation assumes a strict turn-based system, where only one player can act at a time, and the game waits for their command before moving on to the next player.
+
+No Real-Time Networked Multiplayer
+
+The project does not implement networked multiplayer or concurrent play. Multiplayer refers only to multiple players taking turns locally.
+
+Player Input is Well-Formed
+
+It is assumed that players will enter valid input formats. Basic command validation is included, but the system may not handle highly unexpected input (e.g., SQL injection or random symbols).
+
+Players Act Independently
+
+Each player is treated as an independent entity. They cannot trade items or directly interact with each other's inventory or stats.
+
+Static World Layout
+
+The room layout and puzzle structure are assumed to be static once the world is generated. Rooms and connections do not change dynamically unless affected by solving puzzles.
+
+Puzzles Are Optional but Encouraged
+
+It is assumed that not all players must solve every puzzle, but puzzle-solving provides significant progress or access to key game areas (e.g., "Chamber of Wisdom").
+
+No Save/Load Functionality
+
+The game is designed to run in a single session. It assumes players will complete the game in one sitting without the need to save or reload progress.
+
+Terminal Output is Sufficient for UI
+
+The game assumes a basic terminal environment with no need for graphical UI, sound, or advanced animations. Game feedback and interaction are entirely text-based.
+
+AI Tools Assisted Code Writing, Not Full Generation
+
+It is assumed that while tools like ChatGPT were used for guidance and code generation, the final implementation was reviewed, customized, and understood by the student to maintain academic integrity.
+
 
 
 ## Getting started
