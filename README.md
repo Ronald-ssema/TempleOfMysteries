@@ -2,14 +2,13 @@
 
 Module Code: CS1OP
 
-Assignment Title: Project
+Assignment Title: Multiplayer Text Adventure Game – Temple of Mysteries
 
 Student Number: 33026296
 
 Actual hrs spent for the assignment: 35 hours 
 
 Which Artificial Intelligence tools used (if applicable): ChatGPT
-
 
 ## Implementation Highlights
 
@@ -111,6 +110,8 @@ Implement a Singleton GameManager to control game flow.
  Add more item effects (e.g., healing, reveal secret paths).
 
  Add a basic scoring or timing mechanism.
+
+
 
 
 ## Diagram
@@ -230,6 +231,70 @@ The game assumes a basic terminal environment with no need for graphical UI, sou
 AI Tools Assisted Code Writing, Not Full Generation
 
 It is assumed that while tools like ChatGPT were used for guidance and code generation, the final implementation was reviewed, customized, and understood by the student to maintain academic integrity.
+
+## Features
+
+Multiplayer support (2+ players)
+
+Dynamic room navigation and interaction
+
+Puzzle solving
+
+Item collection and inventory system
+
+Observer pattern to broadcast important game events
+
+Factory pattern for creating the game world
+
+Singleton pattern to manage game state through GameManager
+
+Command-line interface for player interaction
+
+## Requirements:
+
+Java 17 or higher
+
+Terminal or command-line access
+
+## How to Run:
+
+Clone the Repository:
+
+git clone https://github.com/your-username/temple-of-mysteries.git
+
+cd temple-of-mysteries
+
+## How to compile
+
+javac *.java
+
+# Run the Game:
+
+java Main
+
+## Play the Game:
+
+Follow on-screen prompts to enter number of players and names.
+
+Use commands like go, look, take, use, inventory, inspect, help, or quit
+
+
+# Running Tests:
+
+Unit tests are included in the tests/ directory. Use a Java testing framework like JUnit:
+
+javac -cp .:junit-platform-console-standalone-1.8.1.jar tests/*.java
+
+java -jar junit-platform-console-standalone-1.8.1.jar --class-path . --scan-class-path
+
+
+
+
+
+
+
+
+
 
 
 
