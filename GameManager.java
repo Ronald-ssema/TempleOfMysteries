@@ -1,11 +1,9 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class GameManager {
     private static GameManager instance = null;
 
-    private GameManager() {
-        // Private constructor to prevent instantiation
-    }
+    private GameManager() {}
 
     public static GameManager getInstance() {
         if (instance == null) {
@@ -18,86 +16,78 @@ public class GameManager {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== WELCOME TO THE TEMPLE OF MYSTERIES ===");
-        pause("You are a brave explorer on a quest to find the lost artifact of wisdom.");
-        pause("You awaken in a damp, echoing chamber deep beneath the earth...");
+        pause("You are brave explorers seeking the Artifact of Wisdom.");
 
         WorldFactory factory = new WorldFactory();
-        Room entrance = factory.createWorld();
+        Room startRoom = factory.createWorld();
 
-        Player player = new Player("Ronald", entrance);
+        System.out.print("Enter number of players: ");
+        int numPlayers = Integer.parseInt(scanner.nextLine());
+        List<Player> players = new ArrayList<>();
         GameObserver observer = new GameObserver();
-        observer.register(player);
 
-        System.out.println(player.getCurrentRoomDescription());
-        pause("A flickering torch reveals an ancient path leading north...");
+        for (int i = 0; i < numPlayers; i++) {
+            System.out.print("Enter name for player " + (i + 1) + ": ");
+            String name = scanner.nextLine();
+            Player p = new Player(name, startRoom);
+            players.add(p);
+            observer.register(p);
+        }
 
-        // Let the user control movement
+        int currentPlayerIndex = 0;
         boolean gameRunning = true;
-        while (gameRunning) {
-            System.out.print("\nEnter a command (e.g., 'go north', 'take key', 'look', 'quit'): ");
+
+        while (gameRunning && !players.isEmpty()) {
+            Player player = players.get(currentPlayerIndex);
+            System.out.println("\n-- " + player.getName() + "'s turn --");
+            System.out.println(player.getCurrentRoomDescription());
+            System.out.print("Command (go/look/take/use/inventory/inspect/help/quit): ");
             String command = scanner.nextLine().trim();
 
             if (command.equalsIgnoreCase("quit")) {
-                System.out.println("Exiting the game. Goodbye!");
-                break;
-            }
-
-            if (command.startsWith("go")) {
-                player.handleCommand(command);
-            } else if (command.startsWith("take")) {
-                String itemName = command.substring(5).trim();
-                Item item = player.getCurrentRoom().takeItem(itemName);
-                if (item != null) {
-                    System.out.println("You picked up: " + item.getName() + " - " + item.getDescription());
+                System.out.println(player.getName() + " has quit the game.");
+                observer.unregister(player);
+                players.remove(player);
+                if (players.isEmpty()) {
+                    gameRunning = false;
                 } else {
-                    System.out.println("Item not found.");
+                    currentPlayerIndex %= players.size();
                 }
-            } else if (command.equalsIgnoreCase("look")) {
-                System.out.println(player.getCurrentRoomDescription());
-            } else {
-                System.out.println("Unknown command.");
+                continue;
             }
 
-            // Sample trigger: if player enters Puzzle Chamber
-            if (player.getCurrentRoom().getName().equals("Puzzle Chamber")) {
-                observer.notifyAll("You hear a whisper: 'Prove your wisdom or perish.'");
-                pause("A stone tablet lights up:");
-                System.out.println("\"Solve this: What programming language powers billions of devices and runs on 3 billion phones?\"");
-                System.out.print("Your answer: ");
-                String answer = scanner.nextLine().trim();
+            player.handleCommand(command, scanner);
 
-                if (answer.equalsIgnoreCase("java")) {
-                    pause("The walls slide open. You've passed the test of knowledge!");
-                    Room finalChamber = new Room("Chamber of Wisdom", "A bright light shines on the legendary artifact!");
-                    player.getCurrentRoom().setExit("north", finalChamber);
-                } else {
-                    pause("Wrong answer! The room begins to shake. You run back for safety.");
-                    player.handleCommand("go west");
-                }
+            Room current = player.getCurrentRoom();
+            Puzzle puzzle = current.getPuzzle();
+            if (puzzle != null && !puzzle.isSolved()) {
+                puzzle.trySolve(player, scanner);
             }
 
-            // End game condition
-            if (player.getCurrentRoom().getName().equals("Chamber of Wisdom")) {
-                observer.notifyAll("Congratulations, Explorer! You’ve reached the heart of the temple.");
-                pause("On a pedestal lies the Artifact of Knowledge — pulsing with power.");
+            if ("Chamber of Wisdom".equals(current.getName())) {
+                observer.notifyAll(player.getName() + " has reached the artifact. You win!");
                 gameRunning = false;
             }
-        }
 
-        pause("As you exit the temple, sunlight breaks through a crack above...");
-        System.out.println("=== Thank you for playing, Ronald. Your journey has just begun! ===");
+            if (!players.isEmpty()) {
+                currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+            }
+        }
 
         scanner.close();
     }
 
     private void pause(String message) {
         try {
-            Thread.sleep(1800);
+            Thread.sleep(1500);
         } catch (InterruptedException e) {
-            // Ignore
+            // ignore
         }
-        if (!message.isEmpty()) {
-            System.out.println(message);
-        }
+        System.out.println(message);
+    }
+
+    public static void main(String[] args) {
+        GameManager.getInstance().run();
     }
 }
+

@@ -2,41 +2,61 @@
 config:
   theme: redux
 ---
-classDiagram
+
+  classDiagram
     class GameManager {
-        - instance: GameManager
-        + getInstance(): GameManager
-        + run(): void
-    }
-
-    class WorldFactory {
-        + createWorld(): Room
-    }
-
-    class Room {
-        - name: String
-        - description: String
-        - items: ArrayList<Item>
-        - exits: HashMap<String, Room>
-        + setExit(dir: String, room: Room): void
-        + getExit(dir: String): Room
-        + addItem(item: Item): void
-        + takeItem(name: String): Item
-        + getName(): String
-        + getDescription(): String
+        -GameManager instance
+        +getInstance()
+        +run()
     }
 
     class Player {
-        - name: String
-        - currentRoom: Room
-        + handleCommand(cmd: String): void
-        + getCurrentRoomDescription(): String
-        + getCurrentRoom(): Room
-        + update(message: String): void
+        -String name
+        -Room currentRoom
+        -List~Item~ inventory
+        +handleCommand(String, Scanner)
+        +getCurrentRoomDescription()
+    }
+
+    class Room {
+        -String name
+        -Map~String, Room~ exits
+        -List~Item~ items
+        -Puzzle puzzle
+        +getName()
+        +getPuzzle()
+        +addExit(String, Room)
+    }
+
+    class Item {
+        -String name
+        -String description
+        -int weight
+        -String effect
+    }
+
+    class Puzzle {
+        -String question
+        -String answer
+        -boolean solved
+        +trySolve(Player, Scanner)
     }
 
     class GameObserver {
-        - players: List<Player>
-        + register(player: Player): void
-        + notifyAll(message: String): void
+        -List~Player~ players
+        +notifyAll(String)
+        +register(Player)
+        +unregister(Player)
     }
+
+    class WorldFactory {
+        +createWorld(): Room
+    }
+
+    GameManager --> Player
+    Player --> Room
+    Room --> Puzzle
+    Room --> Item
+    GameManager --> GameObserver
+    GameManager --> WorldFactory
+  

@@ -1,18 +1,21 @@
-//package game;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class GameObserver {
     private List<Player> players = new ArrayList<>();
 
-    public void register(Player player) {
-        players.add(player);
+    public void register(Player p) {
+        players.add(p);
     }
 
-    public void notifyAll(String message) {
+    public void unregister(Player p) {
+        players.remove(p);
+    }
+
+    public void notifyAll(String msg) {
         for (Player p : players) {
-            p.update(message);
+            p.update(msg);
         }
     }
 }
+
 

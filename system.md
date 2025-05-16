@@ -1,13 +1,9 @@
----
-config:
-  theme: redux
----
-graph TD
-    A[Main.java or GameManager] -->|Creates| B[WorldFactory]
-    B -->|Builds| C[Room]
-    A -->|Instantiates| D[Player]
-    D -->|Interacts with| C
-    A -->|Registers| E[GameObserver]
-    E -->|Notifies| D
-    C -->|Contains| F[Item]
+flowchart TD
+    Main(Main.java) --> GM[GameManager]
+    GM --> WF[WorldFactory]
+    GM -->|Registers| Obs[GameObserver]
+    GM -->|Controls| Player
+    Player --> Room
+    Room --> Puzzle
+    Room --> Item
 

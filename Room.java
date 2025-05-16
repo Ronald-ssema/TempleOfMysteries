@@ -1,32 +1,38 @@
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 public class Room {
     private String name;
     private String description;
-    private ArrayList<Item> items = new ArrayList<>();
-    private HashMap<String, Room> exits = new HashMap<>();
+    private Map<String, Room> exits = new HashMap<>();
+    private List<Item> items = new ArrayList<>();
+    private Puzzle puzzle;
 
     public Room(String name, String description) {
         this.name = name;
         this.description = description;
     }
 
-    public void setExit(String dir, Room room) {
-        exits.put(dir, room);
+    public String getName() { return name; }
+
+    public String getDescription() {
+        return description + (items.isEmpty() ? "" : " You see: " + items);
     }
 
-    public Room getExit(String dir) {
-        return exits.get(dir);
+    public void setExit(String direction, Room room) {
+        exits.put(direction.toLowerCase(), room);
+    }
+
+    public Room getExit(String direction) {
+        return exits.get(direction.toLowerCase());
     }
 
     public void addItem(Item item) {
         items.add(item);
     }
 
-    public Item takeItem(String name) {
+    public Item takeItem(String itemName) {
         for (Item item : items) {
-            if (item.getName().equalsIgnoreCase(name)) {
+            if (item.getName().equalsIgnoreCase(itemName)) {
                 items.remove(item);
                 return item;
             }
@@ -34,11 +40,12 @@ public class Room {
         return null;
     }
 
-    public String getDescription() {
-        return name + ": " + description;
+    public void setPuzzle(Puzzle puzzle) {
+        this.puzzle = puzzle;
     }
 
-    public String getName() {
-        return name;
+    public Puzzle getPuzzle() {
+        return puzzle;
     }
 }
+
