@@ -6,4 +6,3 @@ flowchart TD
     Player --> Room
     Room --> Puzzle
     Room --> Item
-
