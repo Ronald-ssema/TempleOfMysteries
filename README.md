@@ -256,14 +256,6 @@ Java 17 or higher
 
 Terminal or command-line access
 
-## How to Run:
-
-Clone the Repository:
-
-git clone https://github.com/your-username/temple-of-mysteries.git
-
-cd temple-of-mysteries
-
 ## How to compile
 
 javac *.java
